@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Form Demo</title>
+    <style>
+        /* Reset CSS */
+        /* Apply a consistent box-sizing model */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+        html {
+            font-size: 100%;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .form-section {
+            padding: 30px;
+            background: white;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 20px;
+            align-items: end;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(248, 249, 250, 0.5);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+            background: white;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: block;
+            min-height: 20px;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: fit-content;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(248, 249, 250, 0.7);
+            border-radius: 15px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .control-group select {
+            padding: 10px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .table-container {
+            background: white;
+            margin: 0 30px 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s ease;
+        }
+
+        tr:hover {
+            background-color: rgba(79, 172, 254, 0.05);
+        }
+
+        .grade-cell {
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            min-width: 60px;
+        }
+
+        .grade-pass {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+        }
+
+        .grade-fail {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        }
+
+        .no-students {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        .student-count {
+            text-align: center;
+            margin: 20px;
+            padding: 15px;
+            background: rgba(79, 172, 254, 0.1);
+            border-radius: 10px;
+            color: #4facfe;
+            font-weight: 600;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Student Management System</h1>
+            <p>Add students and manage their grades with advanced filtering</p>
+        </div>
+
+        <div class="form-section">
+            <form id="studentForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" name="studentName" placeholder="Enter student name">
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studentGrade">Student Grade (0-100)</label>
+                        <input type="number" id="studentGrade" name="studentGrade" min="0" max="100" placeholder="Enter grade">
+                        <span class="error-message" id="gradeError"></span>
+                    </div>
+                    
+                    <button type="submit" class="add-btn">Add Student</button>
+                </div>
+            </form>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label for="filterSelect">Filter Students</label>
+                    <select id="filterSelect">
+                        <option value="all">All Students</option>
+                        <option value="pass">Success Students (≥60)</option>
+                        <option value="fail">Failed Students (<60) </option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="sortSelect">Sort Students</label>
+                    <select id="sortSelect">
+                        <option value="none">No Sorting</option>
+                        <option value="name">Sort by Name</option>
+                        <option value="grade">Sort by Grade</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="student-count" id="studentCount">
+            Total Students: 0
+        </div>
+
+        <div class="table-container">
+            <table id="studentsTable">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Grade</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsBody">
+                    <tr>
+                        <td colspan="3" class="no-students">No students added yet. Add your first student above!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Store students data
+        let students = [];
+        let filteredStudents = [];
+
+        // Get DOM elements
+        const form = document.getElementById('studentForm');
+        const nameInput = document.getElementById('studentName');
+        const gradeInput = document.getElementById('studentGrade');
+        const nameError = document.getElementById('nameError');
+        const gradeError = document.getElementById('gradeError');
+        const studentsBody = document.getElementById('studentsBody');
+        const filterSelect = document.getElementById('filterSelect');
+        const sortSelect = document.getElementById('sortSelect');
+        const studentCount = document.getElementById('studentCount');
+
+        // Utility function to capitalize first letter
+        function capitalizeFirstLetter(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+        }
+
+        // Validation functions
+        function validateName(name) {
+            const trimmedName = name.trim();
+            
+            if (!trimmedName) {
+                return "Student name cannot be empty";
+            }
+            
+            // Check for duplicate names (case insensitive)
+            const exists = students.some(student => 
+                student.name.toLowerCase() === trimmedName.toLowerCase()
+            );
+            
+            if (exists) {
+                return "Student name already exists in the table";
+            }
+            
+            return null;
+        }
+
+        function validateGrade(grade) {
+            const numGrade = parseFloat(grade);
+            
+            if (isNaN(numGrade)) {
+                return "Grade must be a valid number";
+            }
+            
+            if (numGrade < 0 || numGrade > 100) {
+                return "Grade must be between 0 and 100";
+            }
+            
+            return null;
+        }
+
+        // Clear error messages
+        function clearErrors() {
+            nameError.textContent = '';
+            gradeError.textContent = '';
+        }
+
+        // Add student function
+        function addStudent(name, grade) {
+            const capitalizedName = capitalizeFirstLetter(name.trim());
+            const numericGrade = parseFloat(grade);
+            
+            const student = {
+                name: capitalizedName,
+                grade: numericGrade,
+                status: numericGrade >= 60 ? 'Pass' : 'Fail'
+            };
+            
+            students.push(student);
+            updateDisplay();
+            form.reset();
+        }
+
+        // Filter students
+        function filterStudents() {
+            const filterValue = filterSelect.value;
+            
+            switch (filterValue) {
+                case 'pass':
+                    filteredStudents = students.filter(student => student.grade >= 60);
+                    break;
+                case 'fail':
+                    filteredStudents = students.filter(student => student.grade < 60);
+                    break;
+                default:
+                    filteredStudents = [...students];
+            }
+            
+            sortStudents();
+        }
+
+        // Sort students
+        function sortStudents() {
+            const sortValue = sortSelect.value;
+            
+            switch (sortValue) {
+                case 'name':
+                    filteredStudents.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'grade':
+                    filteredStudents.sort((a, b) => b.grade - a.grade);
+                    break;
+                default:
+                    // Keep original order or current filter order
+                    break;
+            }
+            
+            renderTable();
+        }
+
+        // Render table
+        function renderTable() {
+            if (filteredStudents.length === 0) {
+                const message = students.length === 0 ? 
+                    'No students added yet. Add your first student above!' : 
+                    'No students match the current filter.';
+                    
+                studentsBody.innerHTML = `
+                    <tr>
+                        <td colspan="3" class="no-students">${message}</td>
+                    </tr>
+                `;
+            } else {
+                studentsBody.innerHTML = filteredStudents.map(student => `
+                    <tr>
+                        <td>${student.name}</td>
+                        <td><span class="grade-cell ${student.grade >= 60 ? 'grade-pass' : 'grade-fail'}">${student.grade}</span></td>
+                        <td>${student.status}</td>
+                    </tr>
+                `).join('');
+            }
+            
+            updateStudentCount();
+        }
+
+        // Update student count
+        function updateStudentCount() {
+            const totalCount = students.length;
+            const filteredCount = filteredStudents.length;
+            
+            if (filterSelect.value === 'all') {
+                studentCount.textContent = `Total Students: ${totalCount}`;
+            } else {
+                const filterType = filterSelect.value === 'pass' ? 'Success' : 'Failed';
+                studentCount.textContent = `${filterType} Students: ${filteredCount} (Total: ${totalCount})`;
+            }
+        }
+
+        // Update display (filter, sort, render)
+        function updateDisplay() {
+            filterStudents();
+        }
+
+        // Form submission handler
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            clearErrors();
+            
+            const name = nameInput.value;
+            const grade = gradeInput.value;
+            
+            // Validate inputs
+            const nameValidationError = validateName(name);
+            const gradeValidationError = validateGrade(grade);
+            
+            let hasErrors = false;
+            
+            if (nameValidationError) {
+                nameError.textContent = nameValidationError;
+                hasErrors = true;
+            }
+            
+            if (gradeValidationError) {
+                gradeError.textContent = gradeValidationError;
+                hasErrors = true;
+            }
+            
+            // If no errors, add student
+            if (!hasErrors) {
+                addStudent(name, grade);
+            }
+        });
+
+        // Event listeners for filter and sort
+        filterSelect.addEventListener('change', updateDisplay);
+        sortSelect.addEventListener('change', sortStudents);
+
+        // Real-time validation feedback
+        nameInput.addEventListener('input', function() {
+            const error = validateName(this.value);
+            nameError.textContent = error || '';
+        });
+
+        gradeInput.addEventListener('input', function() {
+            const error = validateGrade(this.value);
+            gradeError.textContent = error || '';
+        });
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Div Duplicator</title>
+  <style>
+    body {
+      background: linear-gradient(to right, red, yellow);
+      font-family: sans-serif;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .box {
+      width: 100px;
+      height: 100px;
+      background-color: #4CAF50;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #333;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .unclickable {
+      background-color: #888;
+      cursor: default;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Initial 3 boxes -->
+  <div class="box">Box 1</div>
+  <div class="box">Box 2</div>
+  <div class="box">Box 3</div>
+
+  <script>
+    function makeClickable(box) {
+      box.addEventListener('click', function () {
+        // Prevent double execution
+        if (box.classList.contains('unclickable')) return;
+
+        // Clone the box
+        const newBox = box.cloneNode(true);
+
+        // Make old box unclickable
+        box.classList.add('unclickable');
+
+        // Make new box clickable
+        makeClickable(newBox);
+
+        // Append the new box
+        document.body.appendChild(newBox);
+      });
+    }
+
+    // Apply to all initial boxes
+    document.querySelectorAll('.box').forEach(makeClickable);
+  </script>
+</body>
+</html>

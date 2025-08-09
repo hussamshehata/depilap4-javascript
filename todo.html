@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Basic To-Do List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    #todo-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      width: 320px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+      padding: 8px;
+      width: 200px;
+    }
+    button.add-btn {
+      padding: 8px 10px;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button.add-btn:hover {
+      background: #218838;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+    li.done span {
+      text-decoration: line-through;
+      color: gray;
+    }
+    .btn-group button {
+      margin-left: 5px;
+      padding: 4px 8px;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .done-btn {
+      background: #007bff;
+      color: #fff;
+    }
+    .done-btn:hover {
+      background: #0069d9;
+    }
+    .delete-btn {
+      background: #dc3545;
+      color: #fff;
+    }
+    .delete-btn:hover {
+      background: #c82333;
+    }
+  </style>
+</head>
+<body>
+
+<div id="todo-container">
+  <h2>My To-Do List</h2>
+  <input type="text" id="taskInput" placeholder="Add a new task">
+  <button class="add-btn" onclick="addTask()">Add</button>
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let taskText = input.value.trim();
+  
+  if (taskText === "") return;
+
+  let li = document.createElement("li");
+
+  // Task text
+  let span = document.createElement("span");
+  span.textContent = taskText;
+
+  // Buttons container
+  let btnGroup = document.createElement("div");
+  btnGroup.className = "btn-group";
+
+  // Done button
+  let doneBtn = document.createElement("button");
+  doneBtn.textContent = "Done";
+  doneBtn.className = "done-btn";
+  doneBtn.onclick = () => {
+    li.classList.toggle("done");
+  };
+
+  // Delete button
+  let deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+  deleteBtn.className = "delete-btn";
+  deleteBtn.onclick = () => {
+    li.remove();
+  };
+
+  // Add buttons to group
+  btnGroup.appendChild(doneBtn);
+  btnGroup.appendChild(deleteBtn);
+
+  // Add text and buttons to list item
+  li.appendChild(span);
+  li.appendChild(btnGroup);
+
+  document.getElementById("taskList").appendChild(li);
+  input.value = "";
+}
+</script>
+
+</body>
+</html>

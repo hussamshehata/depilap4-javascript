@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #87ceeb;
+  }
+  #basket {
+    width: 100px;
+    height: 50px;
+    background: brown;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .egg {
+    width: 40px;
+    height: 50px;
+    background: white;
+    border-radius: 50% 50% 45% 45%;
+    position: absolute;
+    top: 0;
+  }
+  .broken {
+    background: none;
+    color: red;
+    font-weight: bold;
+    font-size: 24px;
+    text-align: center;
+    line-height: 50px;
+  }
+</style>
+</head>
+<body>
+
+<div id="basket"></div>
+<div id="egg" class="egg"></div>
+
+<script>
+let basket = document.getElementById("basket");
+let egg = document.getElementById("egg");
+let eggTop = 0;
+let eggFalling;
+let speed = 2;
+
+function dropEgg() {
+  egg.style.left = Math.random() * (window.innerWidth - 40) + "px";
+  eggTop = 0;
+  egg.className = "egg";
+  
+  eggFalling = setInterval(() => {
+    eggTop += speed;
+    egg.style.top = eggTop + "px";
+
+    let eggRect = egg.getBoundingClientRect();
+    let basketRect = basket.getBoundingClientRect();
+
+    // Catch egg
+    if (
+      eggRect.bottom >= basketRect.top &&
+      eggRect.left >= basketRect.left &&
+      eggRect.right <= basketRect.right
+    ) {
+      clearInterval(eggFalling);
+      egg.style.display = "none"; // Egg disappears
+      setTimeout(() => {
+        egg.style.display = "block";
+        dropEgg();
+      }, 500);
+    }
+
+    // Egg hits the ground
+    if (eggTop + egg.offsetHeight >= window.innerHeight) {
+      clearInterval(eggFalling);
+      egg.className = "egg broken";
+      egg.innerText = "💥";
+      setTimeout(dropEgg, 1000);
+    }
+  }, 10);
+}
+
+dropEgg();
+
+// Basket movement
+document.addEventListener("mousemove", (e) => {
+  basket.style.left = e.clientX - basket.offsetWidth / 2 + "px";
+});
+</script>
+
+</body>
+</html>
